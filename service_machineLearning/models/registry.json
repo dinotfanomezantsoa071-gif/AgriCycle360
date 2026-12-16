@@ -1,0 +1,674 @@
+[
+  {
+    "name": "compost_quality",
+    "version": 1,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\compost_quality_v1.joblib",
+    "metrics": {
+      "accuracy": 0.7311,
+      "task": "classification"
+    },
+    "rows": 595,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:43:48.965065+00:00"
+  },
+  {
+    "name": "compost_maturation",
+    "version": 1,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\compost_maturation_v1.joblib",
+    "metrics": {
+      "r2": -0.0351,
+      "mae": 19.7155,
+      "task": "regression"
+    },
+    "rows": 595,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:43:49.492350+00:00"
+  },
+  {
+    "name": "inventory",
+    "version": 1,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\inventory_v1.joblib",
+    "metrics": {
+      "r2": 0.9656,
+      "mae": 32.4143,
+      "task": "regression"
+    },
+    "rows": 595,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:43:50.069966+00:00"
+  },
+  {
+    "name": "agriculture_yield",
+    "version": 1,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\agriculture_yield_v1.joblib",
+    "metrics": {
+      "r2": 0.3981,
+      "mae": 0.5745,
+      "task": "regression"
+    },
+    "rows": 597,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:43:50.562208+00:00"
+  },
+  {
+    "name": "waste_classification",
+    "version": 1,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\waste_classification_v1.joblib",
+    "metrics": {
+      "accuracy": 0.3083,
+      "task": "classification"
+    },
+    "rows": 596,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:43:51.073484+00:00"
+  },
+  {
+    "name": "waste_clustering",
+    "version": 1,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\waste_clustering_v1.joblib",
+    "metrics": {
+      "silhouette": 0.2415,
+      "clusters": 3,
+      "task": "clustering"
+    },
+    "rows": 600,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:43:51.246144+00:00"
+  },
+  {
+    "name": "farm_segmentation",
+    "version": 1,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\farm_segmentation_v1.joblib",
+    "metrics": {
+      "silhouette": 0.155,
+      "clusters": 3,
+      "task": "clustering"
+    },
+    "rows": 600,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:43:51.372109+00:00"
+  },
+  {
+    "name": "compost_quality",
+    "version": 2,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\compost_quality_v2.joblib",
+    "metrics": {
+      "accuracy": 0.7311,
+      "task": "classification"
+    },
+    "rows": 595,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:43:51.952178+00:00"
+  },
+  {
+    "name": "compost_maturation",
+    "version": 2,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\compost_maturation_v2.joblib",
+    "metrics": {
+      "r2": -0.0351,
+      "mae": 19.7155,
+      "task": "regression"
+    },
+    "rows": 595,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:43:52.410367+00:00"
+  },
+  {
+    "name": "inventory",
+    "version": 2,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\inventory_v2.joblib",
+    "metrics": {
+      "r2": 0.9656,
+      "mae": 32.4143,
+      "task": "regression"
+    },
+    "rows": 595,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:43:52.943167+00:00"
+  },
+  {
+    "name": "agriculture_yield",
+    "version": 2,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\agriculture_yield_v2.joblib",
+    "metrics": {
+      "r2": 0.3981,
+      "mae": 0.5745,
+      "task": "regression"
+    },
+    "rows": 597,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:43:53.486907+00:00"
+  },
+  {
+    "name": "waste_classification",
+    "version": 2,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\waste_classification_v2.joblib",
+    "metrics": {
+      "accuracy": 0.3083,
+      "task": "classification"
+    },
+    "rows": 596,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:43:54.050640+00:00"
+  },
+  {
+    "name": "waste_clustering",
+    "version": 2,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\waste_clustering_v2.joblib",
+    "metrics": {
+      "silhouette": 0.2415,
+      "clusters": 3,
+      "task": "clustering"
+    },
+    "rows": 600,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:43:54.165147+00:00"
+  },
+  {
+    "name": "farm_segmentation",
+    "version": 2,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\farm_segmentation_v2.joblib",
+    "metrics": {
+      "silhouette": 0.155,
+      "clusters": 3,
+      "task": "clustering"
+    },
+    "rows": 600,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:43:54.267878+00:00"
+  },
+  {
+    "name": "compost_quality",
+    "version": 3,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\compost_quality_v3.joblib",
+    "metrics": {
+      "accuracy": 0.7311,
+      "task": "classification"
+    },
+    "rows": 595,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:47:46.672975+00:00"
+  },
+  {
+    "name": "compost_maturation",
+    "version": 3,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\compost_maturation_v3.joblib",
+    "metrics": {
+      "r2": -0.0351,
+      "mae": 19.7155,
+      "task": "regression"
+    },
+    "rows": 595,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:47:47.226812+00:00"
+  },
+  {
+    "name": "inventory",
+    "version": 3,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\inventory_v3.joblib",
+    "metrics": {
+      "r2": 0.9656,
+      "mae": 32.4143,
+      "task": "regression"
+    },
+    "rows": 595,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:47:47.799124+00:00"
+  },
+  {
+    "name": "agriculture_yield",
+    "version": 3,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\agriculture_yield_v3.joblib",
+    "metrics": {
+      "r2": 0.3981,
+      "mae": 0.5745,
+      "task": "regression"
+    },
+    "rows": 597,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:47:48.377584+00:00"
+  },
+  {
+    "name": "waste_classification",
+    "version": 3,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\waste_classification_v3.joblib",
+    "metrics": {
+      "accuracy": 0.3083,
+      "task": "classification"
+    },
+    "rows": 596,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:47:48.888010+00:00"
+  },
+  {
+    "name": "waste_clustering",
+    "version": 3,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\waste_clustering_v3.joblib",
+    "metrics": {
+      "silhouette": 0.2415,
+      "clusters": 3,
+      "task": "clustering"
+    },
+    "rows": 600,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:47:49.054925+00:00"
+  },
+  {
+    "name": "farm_segmentation",
+    "version": 3,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\farm_segmentation_v3.joblib",
+    "metrics": {
+      "silhouette": 0.155,
+      "clusters": 3,
+      "task": "clustering"
+    },
+    "rows": 600,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:47:49.192404+00:00"
+  },
+  {
+    "name": "compost_quality",
+    "version": 4,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\compost_quality_v4.joblib",
+    "metrics": {
+      "accuracy": 0.7311,
+      "task": "classification"
+    },
+    "rows": 595,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:50:23.235553+00:00"
+  },
+  {
+    "name": "compost_maturation",
+    "version": 4,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\compost_maturation_v4.joblib",
+    "metrics": {
+      "r2": -0.0351,
+      "mae": 19.7155,
+      "task": "regression"
+    },
+    "rows": 595,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:50:23.692922+00:00"
+  },
+  {
+    "name": "inventory",
+    "version": 4,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\inventory_v4.joblib",
+    "metrics": {
+      "r2": 0.9656,
+      "mae": 32.4143,
+      "task": "regression"
+    },
+    "rows": 595,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:50:24.204208+00:00"
+  },
+  {
+    "name": "agriculture_yield",
+    "version": 4,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\agriculture_yield_v4.joblib",
+    "metrics": {
+      "r2": 0.3981,
+      "mae": 0.5745,
+      "task": "regression"
+    },
+    "rows": 597,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:50:24.738552+00:00"
+  },
+  {
+    "name": "waste_classification",
+    "version": 4,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\waste_classification_v4.joblib",
+    "metrics": {
+      "accuracy": 0.3083,
+      "task": "classification"
+    },
+    "rows": 596,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:50:25.245173+00:00"
+  },
+  {
+    "name": "waste_clustering",
+    "version": 4,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\waste_clustering_v4.joblib",
+    "metrics": {
+      "silhouette": 0.2415,
+      "clusters": 3,
+      "task": "clustering"
+    },
+    "rows": 600,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:50:25.388088+00:00"
+  },
+  {
+    "name": "farm_segmentation",
+    "version": 4,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\farm_segmentation_v4.joblib",
+    "metrics": {
+      "silhouette": 0.155,
+      "clusters": 3,
+      "task": "clustering"
+    },
+    "rows": 600,
+    "status": "trained",
+    "registered_at": "2026-12-14T17:50:25.471893+00:00"
+  },
+  {
+    "name": "compost_quality",
+    "version": 5,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\compost_quality_v5.joblib",
+    "metrics": {
+      "accuracy": 0.7311,
+      "task": "classification"
+    },
+    "rows": 595,
+    "status": "candidate",
+    "registered_at": "2026-12-14T20:04:22.672216+00:00"
+  },
+  {
+    "name": "compost_maturation",
+    "version": 5,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\compost_maturation_v5.joblib",
+    "metrics": {
+      "r2": -0.0351,
+      "mae": 19.7155,
+      "task": "regression"
+    },
+    "rows": 595,
+    "status": "candidate",
+    "registered_at": "2026-12-14T20:04:23.629001+00:00"
+  },
+  {
+    "name": "inventory",
+    "version": 5,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\inventory_v5.joblib",
+    "metrics": {
+      "r2": 0.9656,
+      "mae": 32.4143,
+      "task": "regression"
+    },
+    "rows": 595,
+    "status": "candidate",
+    "registered_at": "2026-12-14T20:04:24.964802+00:00"
+  },
+  {
+    "name": "agriculture_yield",
+    "version": 5,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\agriculture_yield_v5.joblib",
+    "metrics": {
+      "r2": 0.3981,
+      "mae": 0.5745,
+      "task": "regression"
+    },
+    "rows": 597,
+    "status": "candidate",
+    "registered_at": "2026-12-14T20:04:25.934562+00:00"
+  },
+  {
+    "name": "waste_classification",
+    "version": 5,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\waste_classification_v5.joblib",
+    "metrics": {
+      "accuracy": 0.3083,
+      "task": "classification"
+    },
+    "rows": 596,
+    "status": "candidate",
+    "registered_at": "2026-12-14T20:04:26.819838+00:00"
+  },
+  {
+    "name": "waste_clustering",
+    "version": 5,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\waste_clustering_v5.joblib",
+    "metrics": {
+      "silhouette": 0.2415,
+      "clusters": 3,
+      "task": "clustering"
+    },
+    "rows": 600,
+    "status": "candidate",
+    "registered_at": "2026-12-14T20:04:27.126133+00:00"
+  },
+  {
+    "name": "farm_segmentation",
+    "version": 5,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\farm_segmentation_v5.joblib",
+    "metrics": {
+      "silhouette": 0.155,
+      "clusters": 3,
+      "task": "clustering"
+    },
+    "rows": 600,
+    "status": "candidate",
+    "registered_at": "2026-12-14T20:04:27.437908+00:00"
+  },
+  {
+    "name": "compost_quality",
+    "version": 6,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\compost_quality_v6.joblib",
+    "metrics": {
+      "accuracy": 0.7311,
+      "task": "classification"
+    },
+    "rows": 595,
+    "status": "candidate",
+    "registered_at": "2026-12-14T20:05:27.366036+00:00"
+  },
+  {
+    "name": "compost_maturation",
+    "version": 6,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\compost_maturation_v6.joblib",
+    "metrics": {
+      "r2": -0.0351,
+      "mae": 19.7155,
+      "task": "regression"
+    },
+    "rows": 595,
+    "status": "candidate",
+    "registered_at": "2026-12-14T20:05:28.550668+00:00"
+  },
+  {
+    "name": "inventory",
+    "version": 6,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\inventory_v6.joblib",
+    "metrics": {
+      "r2": 0.9656,
+      "mae": 32.4143,
+      "task": "regression"
+    },
+    "rows": 595,
+    "status": "candidate",
+    "registered_at": "2026-12-14T20:05:29.528859+00:00"
+  },
+  {
+    "name": "agriculture_yield",
+    "version": 6,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\agriculture_yield_v6.joblib",
+    "metrics": {
+      "r2": 0.3981,
+      "mae": 0.5745,
+      "task": "regression"
+    },
+    "rows": 597,
+    "status": "candidate",
+    "registered_at": "2026-12-14T20:05:30.748173+00:00"
+  },
+  {
+    "name": "waste_classification",
+    "version": 6,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\waste_classification_v6.joblib",
+    "metrics": {
+      "accuracy": 0.3083,
+      "task": "classification"
+    },
+    "rows": 596,
+    "status": "candidate",
+    "registered_at": "2026-12-14T20:05:32.410357+00:00"
+  },
+  {
+    "name": "waste_clustering",
+    "version": 6,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\waste_clustering_v6.joblib",
+    "metrics": {
+      "silhouette": 0.2415,
+      "clusters": 3,
+      "task": "clustering"
+    },
+    "rows": 600,
+    "status": "candidate",
+    "registered_at": "2026-12-14T20:05:32.713148+00:00"
+  },
+  {
+    "name": "farm_segmentation",
+    "version": 6,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\farm_segmentation_v6.joblib",
+    "metrics": {
+      "silhouette": 0.155,
+      "clusters": 3,
+      "task": "clustering"
+    },
+    "rows": 600,
+    "status": "candidate",
+    "registered_at": "2026-12-14T20:05:32.956136+00:00"
+  },
+  {
+    "name": "compost_quality",
+    "version": 7,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\compost_quality_v7.joblib",
+    "metrics": {
+      "accuracy": 0.7311,
+      "task": "classification"
+    },
+    "rows": 595,
+    "status": "candidate",
+    "registered_at": "2026-12-16T08:33:11.651678+00:00"
+  },
+  {
+    "name": "compost_maturation",
+    "version": 7,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\compost_maturation_v7.joblib",
+    "metrics": {
+      "r2": -0.0351,
+      "mae": 19.7155,
+      "task": "regression"
+    },
+    "rows": 595,
+    "status": "candidate",
+    "registered_at": "2026-12-16T08:33:12.451647+00:00"
+  },
+  {
+    "name": "inventory",
+    "version": 7,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\inventory_v7.joblib",
+    "metrics": {
+      "r2": 0.9656,
+      "mae": 32.4143,
+      "task": "regression"
+    },
+    "rows": 595,
+    "status": "candidate",
+    "registered_at": "2026-12-16T08:33:13.319190+00:00"
+  },
+  {
+    "name": "agriculture_yield",
+    "version": 7,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\agriculture_yield_v7.joblib",
+    "metrics": {
+      "r2": 0.3981,
+      "mae": 0.5745,
+      "task": "regression"
+    },
+    "rows": 597,
+    "status": "candidate",
+    "registered_at": "2026-12-16T08:33:14.092485+00:00"
+  },
+  {
+    "name": "waste_classification",
+    "version": 7,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\waste_classification_v7.joblib",
+    "metrics": {
+      "accuracy": 0.3083,
+      "task": "classification"
+    },
+    "rows": 596,
+    "status": "candidate",
+    "registered_at": "2026-12-16T08:33:15.055256+00:00"
+  },
+  {
+    "name": "waste_clustering",
+    "version": 7,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\waste_clustering_v7.joblib",
+    "metrics": {
+      "silhouette": 0.2415,
+      "clusters": 3,
+      "task": "clustering"
+    },
+    "rows": 600,
+    "status": "candidate",
+    "registered_at": "2026-12-16T08:33:15.334205+00:00"
+  },
+  {
+    "name": "farm_segmentation",
+    "version": 7,
+    "source": "synthetic",
+    "path": "C:\\DINOT_PROJET\\AgriCycle360\\service_machineLearning\\models\\farm_segmentation_v7.joblib",
+    "metrics": {
+      "silhouette": 0.155,
+      "clusters": 3,
+      "task": "clustering"
+    },
+    "rows": 600,
+    "status": "candidate",
+    "registered_at": "2026-12-16T08:33:15.578572+00:00"
+  }
+]

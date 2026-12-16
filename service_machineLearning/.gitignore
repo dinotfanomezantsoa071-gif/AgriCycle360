@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+db.sqlite3
+/datasets/real/imported/*.csv
+/datasets/processed/*.csv
+/models/**/*.joblib
