@@ -15,6 +15,7 @@ INSTALLED_APPS = [
     'django.contrib.contenttypes',
     'rest_framework',
     'apps.integration',
+    'apps.weather',
 ]
 
 MIDDLEWARE = [
@@ -49,3 +50,9 @@ ML_DATA_SOURCE = os.getenv('ML_DATA_SOURCE', 'synthetic')
 ML_ADMIN_TOKEN = os.getenv('ML_ADMIN_TOKEN', '')
 ML_HMAC_SHARED_KEY = os.getenv('ML_HMAC_SHARED_KEY', '')
 ML_REAL_RATIO = float(os.getenv('ML_REAL_RATIO', '0.30'))
+
+OPENWEATHER_API_KEY = os.getenv('OPENWEATHER_API_KEY', '').strip()
+OPENWEATHER_BASE_URL = os.getenv('OPENWEATHER_BASE_URL', 'https://api.openweathermap.org/data/2.5').rstrip('/')
+OPENWEATHER_TIMEOUT = float(os.getenv('OPENWEATHER_TIMEOUT', '8'))
+OPENWEATHER_CACHE_DURATION = int(os.getenv('OPENWEATHER_CACHE_DURATION', '1800'))
+OPENWEATHER_ENABLED = os.getenv('OPENWEATHER_ENABLED', 'false').lower() == 'true'

@@ -22,13 +22,26 @@ class MachineLearningWebTest extends TestCase
         Http::preventStrayRequests();
         Http::fake([
             'http://127.0.0.1:8002/api/models/status/' => Http::response(['status' => 'ready', 'count' => 7, 'models' => []]),
+            'http://127.0.0.1:8002/api/weather/summary/*' => Http::response([
+                'location' => ['name' => 'Tana', 'latitude' => '-18.9', 'longitude' => '47.5'],
+                'current' => ['temperature_c' => 22, 'humidity_pct' => 70],
+                'forecast' => [],
+                'air_quality' => null,
+                'ml_context' => ['observed_records_available' => 4],
+                'enabled' => true,
+                'stale' => true,
+                'last_updated_at' => '2026-12-16T10:00:00Z',
+            ]),
         ]);
         config()->set('ml.base_url', 'http://127.0.0.1:8002');
 
         $this->actingAs($user)
             ->get(route('ml.index', $farm))
             ->assertOk()
-            ->assertSee('Machine Learning');
+            ->assertSee('Dinot Machine')
+            ->assertSee('Météo de l’exploitation')
+            ->assertSee('Données anciennes')
+            ->assertSee('22 °C');
     }
 
     public function test_agent_cannot_trigger_training(): void

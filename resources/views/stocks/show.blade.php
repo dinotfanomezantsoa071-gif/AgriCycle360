@@ -4,6 +4,7 @@
     $cat = $item->category;
     $isCompost = $cat === \App\Enums\StockCategory::Compost;
     $openMove = old('quantity') !== null; // le modal se rouvre après une erreur
+    $mlResult = session('ml_result');
 
     $details = [
         ['Code', $item->sku],
@@ -110,6 +111,36 @@
                         <div class="ac-detail"><small>{{ $label }}</small><strong>{{ $value }}</strong></div>
                     @endforeach
                 </div>
+            </section>
+
+            <section class="ac-card ac-card-pad ac-rise" style="--i:2">
+                <div class="ac-card-head">
+                    <div>
+                        <h3 class="ac-card-title">Dinot Machine</h3>
+                        <p class="ac-card-sub">Prévision du stock pour cet article</p>
+                    </div>
+                    <span class="ac-chip-icon tone-info"><iconify-icon icon="lucide:package-search"></iconify-icon></span>
+                </div>
+
+                @if ($mlResult)
+                    <div class="ac-alert ac-alert--success">
+                        <strong>Résultat : {{ is_array($mlResult['prediction'] ?? null) ? json_encode($mlResult['prediction']) : ($mlResult['prediction'] ?? '—') }}</strong>
+                    </div>
+                @endif
+
+                <form method="POST" action="{{ route('ml.inventory', $farm) }}" class="ac-form">
+                    @csrf
+                    <div class="ac-form-grid ac-form-grid--2">
+                        <label>Stock initial<input name="initial_stock" type="number" step="0.01" min="0" value="{{ $item->current_quantity }}" class="ac-input ac-input--plain" required></label>
+                        <label>Entrées<input name="entries" type="number" step="0.01" min="0" value="0" class="ac-input ac-input--plain" required></label>
+                        <label>Sorties<input name="outputs" type="number" step="0.01" min="0" value="0" class="ac-input ac-input--plain" required></label>
+                        <label>Historique consommation<input name="consumption_history" type="number" step="0.01" min="0" value="0" class="ac-input ac-input--plain" required></label>
+                        <label>Fréquence<input name="usage_frequency" type="number" step="0.01" min="0" value="1" class="ac-input ac-input--plain" required></label>
+                        <label>Période (mois)<input name="period" type="number" min="1" max="12" value="{{ now()->month }}" class="ac-input ac-input--plain" required></label>
+                    </div>
+                    <input name="product_type" type="hidden" value="{{ $item->name }}">
+                    <button type="submit" class="ac-btn ac-btn--primary ac-btn--block"><iconify-icon icon="lucide:brain-circuit"></iconify-icon> Prévoir le stock</button>
+                </form>
             </section>
 
             @if ($isCompost && $item->compostBatch)

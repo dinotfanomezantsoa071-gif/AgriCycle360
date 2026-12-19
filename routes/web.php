@@ -53,6 +53,11 @@ Route::middleware('auth')->group(function () {
             Route::post('/farms/segmentation', [MachineLearningController::class, 'farmSegmentation'])->name('farms.segmentation');
             Route::post('/train', [MachineLearningController::class, 'train'])->name('train');
             Route::post('/sync', [MachineLearningController::class, 'sync'])->name('sync');
+            Route::post('/weather/location', [MachineLearningController::class, 'saveWeatherLocation'])
+                ->name('weather.location');
+            Route::post('/weather/sync', [MachineLearningController::class, 'syncWeather'])
+                ->middleware('throttle:10,1')
+                ->name('weather.sync');
         });
 
         Route::get('/calendar/events', [CalendarController::class, 'events'])->name('calendar.events');

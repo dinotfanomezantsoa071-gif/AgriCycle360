@@ -125,6 +125,19 @@
             @endif
 
             <section class="ac-card ac-card-pad ac-rise" style="--i:4">
+                <div class="ac-card-head">
+                    <div>
+                        <h3 class="ac-card-title">Dinot Machine</h3>
+                        <p class="ac-card-sub">Prédictions et analyses de l'exploitation</p>
+                    </div>
+                    <span class="ac-chip-icon tone-info"><iconify-icon icon="lucide:brain-circuit"></iconify-icon></span>
+                </div>
+                <a href="{{ route('ml.index', $farm) }}" class="ac-btn ac-btn--primary ac-btn--block">
+                    <iconify-icon icon="lucide:sparkles"></iconify-icon> Ouvrir Dinot Machine
+                </a>
+            </section>
+
+            <section class="ac-card ac-card-pad ac-rise" style="--i:5">
                 <div class="ac-card-head" style="margin-bottom:6px">
                     <h3 class="ac-card-title">À traiter</h3>
                     <span class="ac-badge {{ $alerts > 0 ? 'tone-warn' : 'tone-success' }}">{{ $alerts }}</span>

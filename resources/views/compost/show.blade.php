@@ -7,6 +7,8 @@
     $stocked = in_array($status, [\App\Enums\CompostStatus::Approved, \App\Enums\CompostStatus::Depleted], true);
     $hasChecks = $batch->checks->isNotEmpty();
     $checks = $batch->checks->sortByDesc('checked_at');
+    $latestCheck = $checks->first();
+    $mlResult = session('ml_result');
 
     $stepIndex = match ($status) {
         \App\Enums\CompostStatus::Preparing => 0,
@@ -114,7 +116,7 @@
                 <div class="ac-card-head">
                     <div>
                         <h3 class="ac-card-title">Contrôles</h3>
-                        <p class="ac-card-sub">Mesures relevées sur le lot (utiles pour la phase Machine Learning)</p>
+                        <p class="ac-card-sub">Mesures relevées sur le lot (utilisées par Dinot Machine)</p>
                     </div>
                 </div>
                 @if ($checks->isEmpty())
@@ -213,6 +215,53 @@
                 @else
                     <p class="ac-card-sub">Lot en préparation.</p>
                 @endif
+            </section>
+
+            {{-- Prédictions Dinot Machine adaptées au lot --}}
+            <section class="ac-card ac-card-pad ac-rise" style="--i:2">
+                <div class="ac-card-head">
+                    <div>
+                        <h3 class="ac-card-title">Dinot Machine</h3>
+                        <p class="ac-card-sub">Analyse de qualité et maturation pour ce lot</p>
+                    </div>
+                    <span class="ac-chip-icon tone-info"><iconify-icon icon="lucide:brain-circuit"></iconify-icon></span>
+                </div>
+
+                @if ($mlResult)
+                    <div class="ac-alert ac-alert--success">
+                        <strong>Résultat : {{ is_array($mlResult['prediction'] ?? null) ? json_encode($mlResult['prediction']) : ($mlResult['prediction'] ?? '—') }}</strong>
+                        @if (!empty($mlResult['probabilities']))
+                            <small>{{ collect($mlResult['probabilities'])->map(fn ($v, $k) => $k.'='.round($v * 100, 1).'%' )->implode(' · ') }}</small>
+                        @endif
+                    </div>
+                @endif
+
+                <div class="ac-form-grid ac-form-grid--2">
+                    <form method="POST" action="{{ route('ml.compost', $farm) }}" class="ac-form">
+                        @csrf
+                        <input name="temperature_c" type="hidden" value="{{ $latestCheck?->temperature_c ?? '' }}">
+                        <input name="humidity_pct" type="hidden" value="{{ $latestCheck?->humidity_pct ?? '' }}">
+                        <input name="ph" type="hidden" value="{{ $latestCheck?->ph ?? '' }}">
+                        <input name="duration_days" type="hidden" value="{{ max(1, (int) $batch->start_date->diffInDays(now())) }}">
+                        <input name="material_type" type="hidden" value="mixed">
+                        <button type="submit" class="ac-btn ac-btn--primary ac-btn--block" @disabled(! $latestCheck)>
+                            <iconify-icon icon="lucide:brain-circuit"></iconify-icon> Prédire la qualité
+                        </button>
+                        @unless ($latestCheck)<p class="ac-hint">Enregistrez d'abord un contrôle.</p>@endunless
+                    </form>
+
+                    <form method="POST" action="{{ route('ml.maturation', $farm) }}" class="ac-form">
+                        @csrf
+                        <input name="temperature_c" type="hidden" value="{{ $latestCheck?->temperature_c ?? '' }}">
+                        <input name="humidity_pct" type="hidden" value="{{ $latestCheck?->humidity_pct ?? '' }}">
+                        <input name="ph" type="hidden" value="{{ $latestCheck?->ph ?? '' }}">
+                        <input name="material_type" type="hidden" value="mixed">
+                        <button type="submit" class="ac-btn ac-btn--ghost ac-btn--block" @disabled(! $latestCheck)>
+                            <iconify-icon icon="lucide:hourglass"></iconify-icon> Estimer la maturation
+                        </button>
+                        @unless ($latestCheck)<p class="ac-hint">Enregistrez d'abord un contrôle.</p>@endunless
+                    </form>
+                </div>
             </section>
 
             {{-- Enregistrer un contrôle --}}

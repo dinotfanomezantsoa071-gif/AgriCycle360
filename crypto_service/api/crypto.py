@@ -62,7 +62,7 @@ def request_signature(secret: bytes, timestamp: str, request_id: str, body: byte
 
 
 def verify_request(secret: bytes, timestamp: str, request_id: str, body: bytes,
-                   signature: str, tolerance_seconds: int) -> None:
+                signature: str, tolerance_seconds: int) -> None:
     try:
         timestamp_value = int(timestamp)
     except (TypeError, ValueError) as exc:

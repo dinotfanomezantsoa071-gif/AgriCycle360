@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import include, path
 
 from apps.integration.views import (
     health, import_real, models, predict_agriculture, predict_clustering,
@@ -43,4 +43,6 @@ urlpatterns = [
     path("api/integration/status/", status),
     path("api/integration/sync/<str:resource>/", sync_from_laravel),
     path("api/integration/sync/", sync_from_laravel),
+
+    path("api/weather/", include("apps.weather.urls")),
 ]

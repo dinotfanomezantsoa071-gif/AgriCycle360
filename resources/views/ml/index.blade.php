@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="ac-page-title">
-            <h1>Machine Learning</h1>
+            <h1>Dinot Machine</h1>
             <p>Prédictions, synchronisation des données et administration des modèles</p>
         </div>
     </x-slot>
@@ -28,6 +28,157 @@
                     @endif
                 </section>
             @endif
+
+            @php
+                $weatherLocation = $weather['location'] ?? [];
+                $currentWeather = $weather['current'] ?? [];
+                $airQuality = $weather['air_quality'] ?? [];
+                $weatherUnavailable = isset($weather['http_status']) || isset($weather['error']);
+            @endphp
+            <section class="ac-card ac-card-pad ac-rise" style="--i:0">
+                <div class="ac-card-head">
+                    <div>
+                        <h3 class="ac-card-title"><iconify-icon icon="lucide:cloud-sun"></iconify-icon> Météo de l’exploitation</h3>
+                        <p class="ac-card-sub">{{ $weatherLocation['name'] ?? $farm->location }} · données collectées et historisées par le service météo</p>
+                    </div>
+                    @if (! $weatherUnavailable && isset($weather['stale']))
+                        <span class="ac-badge {{ $weather['stale'] ? 'tone-warn' : 'tone-success' }}">
+                            {{ $weather['stale'] ? 'Données anciennes' : 'À jour' }}
+                        </span>
+                    @endif
+                </div>
+
+                @if ($weatherUnavailable)
+                    <div class="ac-alert ac-alert--danger">
+                        {{ $weather['detail'] ?? $weather['message'] ?? 'Les données météo sont indisponibles pour le moment.' }}
+                    </div>
+                @elseif (empty($weatherLocation['latitude']) || empty($weatherLocation['longitude']))
+                    <div class="ac-empty"><iconify-icon icon="lucide:map-pin"></iconify-icon> Les coordonnées GPS de cette exploitation ne sont pas encore configurées.</div>
+                @else
+                    @if (! empty($weather['last_updated_at']))
+                        <p class="ac-card-sub">Dernière actualisation : {{ \Illuminate\Support\Carbon::parse($weather['last_updated_at'])->format('d/m/Y H:i') }}</p>
+                    @endif
+
+                    @if (! ($weather['enabled'] ?? false))
+                        <div class="ac-alert ac-alert--danger">La collecte OpenWeather est désactivée ou sa configuration locale est incomplète.</div>
+                    @endif
+
+                    @if (empty($currentWeather))
+                        <div class="ac-empty">Aucune observation météo actuelle n’est encore disponible.</div>
+                    @else
+                        @if ($weather['freshness_by_type']['current']['stale'] ?? false)
+                            <div class="ac-alert ac-alert--danger">La dernière observation météo actuelle est ancienne.</div>
+                        @endif
+                        <div class="ac-detail-grid">
+                            <div class="ac-detail"><small>Température</small><strong>{{ $currentWeather['temperature_c'] ?? '—' }} °C</strong></div>
+                            <div class="ac-detail"><small>Humidité</small><strong>{{ $currentWeather['humidity_pct'] ?? '—' }} %</strong></div>
+                            <div class="ac-detail"><small>Pression</small><strong>{{ $currentWeather['pressure_hpa'] ?? '—' }} hPa</strong></div>
+                            <div class="ac-detail"><small>Vent</small><strong>{{ $currentWeather['wind_speed_ms'] ?? '—' }} m/s · {{ $currentWeather['wind_direction_deg'] ?? '—' }}°</strong></div>
+                            <div class="ac-detail"><small>Couverture nuageuse</small><strong>{{ $currentWeather['cloud_cover_pct'] ?? '—' }} %</strong></div>
+                            <div class="ac-detail"><small>Précipitations</small><strong>{{ $currentWeather['precipitation_mm'] ?? '—' }} mm</strong></div>
+                            <div class="ac-detail"><small>Min. / max.</small><strong>{{ $currentWeather['temperature_min_c'] ?? '—' }} / {{ $currentWeather['temperature_max_c'] ?? '—' }} °C</strong></div>
+                            <div class="ac-detail"><small>Conditions</small><strong>{{ $currentWeather['description'] ?? $currentWeather['weather_condition'] ?? '—' }}</strong></div>
+                        </div>
+                    @endif
+
+                    <div class="ac-form-grid ac-form-grid--2">
+                        <div>
+                            <h4 class="ac-card-title">Historique des observations mesurées</h4>
+                            @if (empty($weather['history']))
+                                <div class="ac-empty">Aucune observation réelle historisée.</div>
+                            @else
+                                <div class="ac-table-wrap"><table class="ac-table">
+                                    <thead><tr><th>Date / heure</th><th>Coordonnées</th><th>Temp.</th><th>Humidité</th><th>Pluie</th></tr></thead>
+                                    <tbody>
+                                    @foreach ($weather['history'] as $observation)
+                                        <tr>
+                                            <td>{{ \Illuminate\Support\Carbon::parse($observation['observed_at'])->format('d/m/Y H:i') }}</td>
+                                            <td>{{ $observation['latitude'] ?? '—' }}, {{ $observation['longitude'] ?? '—' }}</td>
+                                            <td>{{ $observation['temperature_c'] ?? '—' }} °C</td>
+                                            <td>{{ $observation['humidity_pct'] ?? '—' }} %</td>
+                                            <td>{{ $observation['precipitation_mm'] ?? '—' }} mm</td>
+                                        </tr>
+                                    @endforeach
+                                    </tbody>
+                                </table></div>
+                            @endif
+                        </div>
+                        <div>
+                            <h4 class="ac-card-title">Prévisions · intervalles de 3 heures
+                                @if ($weather['freshness_by_type']['forecast']['stale'] ?? false)
+                                    <span class="ac-badge tone-warn">Anciennes</span>
+                                @endif
+                            </h4>
+                            @if (empty($weather['forecast']))
+                                <div class="ac-empty">Aucune prévision disponible.</div>
+                            @else
+                                <div class="ac-table-wrap"><table class="ac-table">
+                                    <thead><tr><th>Date / heure</th><th>Conditions</th><th>Temp.</th><th>Humidité</th><th>Pluie</th></tr></thead>
+                                    <tbody>
+                                    @foreach ($weather['forecast'] as $forecast)
+                                        <tr>
+                                            <td>{{ \Illuminate\Support\Carbon::parse($forecast['observed_at'])->format('d/m H:i') }}</td>
+                                            <td>{{ $forecast['description'] ?? $forecast['weather_condition'] ?? '—' }}</td>
+                                            <td>{{ $forecast['temperature_c'] ?? '—' }} °C</td>
+                                            <td>{{ $forecast['humidity_pct'] ?? '—' }} %</td>
+                                            <td>{{ $forecast['precipitation_mm'] ?? '—' }} mm</td>
+                                        </tr>
+                                    @endforeach
+                                    </tbody>
+                                </table></div>
+                            @endif
+                        </div>
+                        <div>
+                            <h4 class="ac-card-title"><iconify-icon icon="lucide:wind"></iconify-icon> Qualité de l’air
+                                @if ($weather['freshness_by_type']['air_quality']['stale'] ?? false)
+                                    <span class="ac-badge tone-warn">Ancienne</span>
+                                @endif
+                            </h4>
+                            @if (empty($airQuality))
+                                <div class="ac-empty">Aucune mesure de qualité de l’air disponible.</div>
+                            @else
+                                <div class="ac-detail-grid">
+                                    <div class="ac-detail"><small>AQI</small><strong>{{ $airQuality['aqi'] ?? '—' }}</strong></div>
+                                    <div class="ac-detail"><small>PM2.5 / PM10</small><strong>{{ $airQuality['pm2_5'] ?? '—' }} / {{ $airQuality['pm10'] ?? '—' }} µg/m³</strong></div>
+                                    <div class="ac-detail"><small>CO / NO</small><strong>{{ $airQuality['co'] ?? '—' }} / {{ $airQuality['no'] ?? '—' }} µg/m³</strong></div>
+                                    <div class="ac-detail"><small>NO₂ / O₃</small><strong>{{ $airQuality['no2'] ?? '—' }} / {{ $airQuality['o3'] ?? '—' }} µg/m³</strong></div>
+                                    <div class="ac-detail"><small>SO₂ / NH₃</small><strong>{{ $airQuality['so2'] ?? '—' }} / {{ $airQuality['nh3'] ?? '—' }} µg/m³</strong></div>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+
+                    <p class="ac-card-sub">
+                        {{ $weather['ml_context']['observed_records_available'] ?? 0 }} observations réelles disponibles pour un futur jeu agricole. Les prévisions sont exclues de l’historique mesuré ; le modèle de rendement actif ne consomme pas encore ces variables.
+                    </p>
+                @endif
+
+                @if (auth()->user()->isPlatformAdmin() || auth()->user()->roleInFarm($farm) === \App\Enums\FarmRole::Manager)
+                    <div class="ac-form-grid ac-form-grid--2">
+                        <form method="POST" action="{{ route('ml.weather.location', $farm) }}" class="ac-form" x-data="{ sending: false }" @submit="sending = true">
+                            @csrf
+                            <h4>Coordonnées GPS</h4>
+                            <label>Latitude<input name="latitude" type="number" step="0.000001" min="-90" max="90" value="{{ old('latitude', $weatherLocation['latitude'] ?? '') }}" class="ac-input ac-input--plain" required></label>
+                            <label>Longitude<input name="longitude" type="number" step="0.000001" min="-180" max="180" value="{{ old('longitude', $weatherLocation['longitude'] ?? '') }}" class="ac-input ac-input--plain" required></label>
+                            <button type="submit" class="ac-btn ac-btn--ghost" :disabled="sending"><iconify-icon icon="lucide:map-pin"></iconify-icon> <span x-text="sending ? 'Enregistrement...' : 'Enregistrer la localisation'">Enregistrer la localisation</span></button>
+                        </form>
+                        @if (auth()->user()->isPlatformAdmin())
+                            <form method="POST" action="{{ route('ml.weather.sync', $farm) }}" class="ac-form" x-data="{ sending: false }" @submit="sending = true">
+                                @csrf
+                                <h4>Collecte manuelle</h4>
+                                <label>Type de données
+                                    <select name="data_type" class="ac-input ac-input--plain">
+                                        <option value="current">Météo actuelle</option>
+                                        <option value="forecast">Prévisions sur 5 jours</option>
+                                        <option value="air_quality">Qualité de l’air</option>
+                                    </select>
+                                </label>
+                                <button type="submit" class="ac-btn ac-btn--primary" :disabled="sending"><iconify-icon icon="lucide:refresh-cw"></iconify-icon> <span x-text="sending ? 'Synchronisation...' : 'Synchroniser'">Synchroniser</span></button>
+                            </form>
+                        @endif
+                    </div>
+                @endif
+            </section>
 
             <section class="ac-card ac-card-pad ac-rise" style="--i:1">
                 <div class="ac-card-head"><div><h3 class="ac-card-title">Qualité du compost</h3><p class="ac-card-sub">Estimation selon les données saisies</p></div></div>

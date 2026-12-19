@@ -19,6 +19,7 @@ class MachineLearningController extends Controller
     public function index(Request $request, Farm $farm): View
     {
         $status = $this->ml->get('models/status/');
+        $weather = $this->ml->get('weather/summary/?farm_id='.$farm->id);
         $history = MlPrediction::where('farm_id', $farm->id)
             ->latest()
             ->limit(20)
@@ -31,7 +32,7 @@ class MachineLearningController extends Controller
             ->get();
         $stocks = StockItem::forFarm($farm)->where('status', 'active')->orderBy('name')->get();
 
-        return view('ml.index', compact('farm', 'status', 'history', 'batches', 'stocks'));
+        return view('ml.index', compact('farm', 'status', 'weather', 'history', 'batches', 'stocks'));
     }
 
     public function compost(Request $request, Farm $farm): RedirectResponse
@@ -180,6 +181,51 @@ class MachineLearningController extends Controller
         }
 
         return back()->with('success', 'Synchronisation '.$domain.' demandée au service ML.');
+    }
+
+    public function saveWeatherLocation(Request $request, Farm $farm): RedirectResponse
+    {
+        $user = $request->user();
+        if (! $user->isPlatformAdmin() && $user->roleInFarm($farm) !== FarmRole::Manager) {
+            abort(403, 'La configuration météo est réservée aux responsables.');
+        }
+
+        $coordinates = $request->validate([
+            'latitude' => ['required', 'numeric', 'between:-90,90'],
+            'longitude' => ['required', 'numeric', 'between:-180,180'],
+        ]);
+
+        $response = $this->ml->post('weather/locations/', [
+            'farm_id' => $farm->id,
+            'name' => $farm->location,
+            ...$coordinates,
+        ]);
+
+        if (isset($response['detail']) || isset($response['error']) || isset($response['http_status'])) {
+            return back()->withInput()->with('error', $response['detail'] ?? $response['message'] ?? 'Erreur du service météo.');
+        }
+
+        return back()->with('success', 'Coordonnées météo enregistrées pour cette exploitation.');
+    }
+
+    public function syncWeather(Request $request, Farm $farm): RedirectResponse
+    {
+        abort_unless($request->user()->isPlatformAdmin(), 403, 'La synchronisation météo est réservée à l’administration.');
+
+        $dataType = $request->validate([
+            'data_type' => ['required', 'string', 'in:current,forecast,air_quality'],
+        ])['data_type'];
+
+        $response = $this->ml->post('weather/sync/', [
+            'farm_id' => $farm->id,
+            'data_type' => $dataType,
+        ]);
+
+        if (isset($response['detail']) || isset($response['error']) || isset($response['http_status'])) {
+            return back()->with('error', $response['detail'] ?? $response['message'] ?? 'Erreur du service météo.');
+        }
+
+        return back()->with('success', 'Collecte météo '.$dataType.' terminée.');
     }
 
     private function storeAndBack(Request $request, Farm $farm, string $type, array $payload, array $response): RedirectResponse

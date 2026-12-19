@@ -5,6 +5,7 @@
     $openCreate = old('product_name') !== null; // le modal se rouvre après une erreur
     $today = now()->toDateString();
     $names = $openCampaigns->pluck('production_name', 'id')->all();
+    $mlResult = session('ml_result');
 @endphp
 
 <x-app-layout>
@@ -163,8 +164,38 @@
                 @endif
             </section>
 
-            {{-- ===== Totaux par produit et par unité ===== --}}
+            {{-- ===== Prédiction Dinot Machine ===== --}}
             <section class="ac-card ac-card-pad ac-rise" style="--i:3">
+                <div class="ac-card-head">
+                    <div>
+                        <h3 class="ac-card-title">Dinot Machine</h3>
+                        <p class="ac-card-sub">Estimation du rendement agricole</p>
+                    </div>
+                    <span class="ac-chip-icon tone-info"><iconify-icon icon="lucide:wheat"></iconify-icon></span>
+                </div>
+
+                @if ($mlResult)
+                    <div class="ac-alert ac-alert--success">
+                        <strong>Résultat : {{ is_array($mlResult['prediction'] ?? null) ? json_encode($mlResult['prediction']) : ($mlResult['prediction'] ?? '—') }}</strong>
+                    </div>
+                @endif
+
+                <form method="POST" action="{{ route('ml.yield', $farm) }}" class="ac-form">
+                    @csrf
+                    <div class="ac-form-grid ac-form-grid--2">
+                        <label>Surface (ha)<input name="area_ha" type="number" step="0.01" min="0.0001" class="ac-input ac-input--plain" value="1" required></label>
+                        <label>Culture<input name="crop" type="text" class="ac-input ac-input--plain" value="{{ $usedProducts->first() ?? 'tomato' }}" maxlength="100" required></label>
+                        <label>Saison<select name="season" class="ac-input ac-input--plain"><option value="dry">Sèche</option><option value="rainy">Pluvieuse</option></select></label>
+                        <label>Semences (kg)<input name="seeds_kg" type="number" step="0.01" min="0" class="ac-input ac-input--plain"></label>
+                        <label>Engrais (kg)<input name="fertilizer_kg" type="number" step="0.01" min="0" class="ac-input ac-input--plain"></label>
+                        <label>Indice irrigation<input name="irrigation_index" type="number" step="0.01" min="0" class="ac-input ac-input--plain"></label>
+                    </div>
+                    <button type="submit" class="ac-btn ac-btn--primary ac-btn--block"><iconify-icon icon="lucide:brain-circuit"></iconify-icon> Estimer le rendement</button>
+                </form>
+            </section>
+
+            {{-- ===== Totaux par produit et par unité ===== --}}
+            <section class="ac-card ac-card-pad ac-rise" style="--i:4">
                 <div class="ac-card-head" style="margin-bottom:6px">
                     <div>
                         <h3 class="ac-card-title">Production par produit</h3>

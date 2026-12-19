@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\V1\CompostBatchController;
 use App\Http\Controllers\Api\V1\FarmController;
 use App\Http\Controllers\Api\V1\MachineLearningController;
 use App\Http\Controllers\Api\V1\MachineLearningDataController;
+use App\Http\Controllers\Api\V1\WeatherController;
 use Illuminate\Support\Facades\Route;
 
 // Le préfixe /api est ajouté automatiquement : les URL commencent par /api/v1
@@ -37,6 +38,17 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
                 Route::post('/compost/maturation', [MachineLearningController::class, 'predictCompostMaturation'])->name('compost.maturation');
                 Route::post('/inventory', [MachineLearningController::class, 'predictInventory'])->name('inventory');
                 Route::post('/agriculture/yield', [MachineLearningController::class, 'predictYield'])->name('agriculture.yield');
+            });
+
+            Route::prefix('weather')->name('weather.')->group(function () {
+                Route::get('/', [WeatherController::class, 'summary'])->name('summary');
+                Route::get('/status', [WeatherController::class, 'status'])->name('status');
+                Route::get('/history', [WeatherController::class, 'history'])->name('history');
+                Route::get('/ml/context', [WeatherController::class, 'mlContext'])->name('ml.context');
+                Route::put('/location', [WeatherController::class, 'updateLocation'])->name('location.update');
+                Route::post('/sync', [WeatherController::class, 'sync'])
+                    ->middleware('throttle:10,1')
+                    ->name('sync');
             });
 
             Route::prefix('compost-batches')->name('compost.')->group(function () {

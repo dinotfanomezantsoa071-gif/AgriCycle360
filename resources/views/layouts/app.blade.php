@@ -16,7 +16,7 @@
                 ['Activités', 'lucide:clipboard-list', route('activities.index', $currentFarm), request()->routeIs('activities.*')],
         ['Récoltes', 'lucide:wheat', route('harvests.index', $currentFarm), request()->routeIs('harvests.*')],
                 ['Stocks', 'lucide:package', route('stocks.index', $currentFarm), request()->routeIs('stocks.*')],
-        ['Machine Learning', 'lucide:brain-circuit', route('ml.index', $currentFarm), request()->routeIs('ml.*')],
+        ['Dinot Machine', 'lucide:brain-circuit', route('ml.index', $currentFarm), request()->routeIs('ml.*')],
                         ...($isManager ? [['Finances', 'lucide:wallet', route('finances.index', $currentFarm), request()->routeIs('finances.*')], ['Équipe', 'lucide:users', route('team.index', $currentFarm), request()->routeIs('team.*')]] : []),
         ['Mes exploitations', 'lucide:warehouse', route('farms.index'), false],
         ['Mon profil', 'lucide:user-round', route('profile.edit'), request()->routeIs('profile.*')],
